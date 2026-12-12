@@ -1,0 +1,191 @@
+#mitmachen-admin .mitmachen-form,
+#mitmachen-dienstplan .mitmachen-form,
+#mitmachen-admin fieldset {
+	display: grid;
+	gap: 6px;
+	max-width: 520px;
+}
+
+#mitmachen-admin input[type="url"],
+#mitmachen-admin input[type="text"],
+#mitmachen-admin input[type="password"] {
+	width: 100%;
+	margin: 0 0 8px;
+}
+
+#mitmachen-admin fieldset {
+	margin: 12px 0 0;
+}
+
+#mitmachen-admin legend {
+	font-weight: bold;
+}
+
+#mitmachen-admin .mitmachen-check {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+#mitmachen-dienstplan select {
+	width: 100%;
+	margin: 0;
+}
+
+#mitmachen-dienstplan button,
+#mitmachen-admin button {
+	justify-self: start;
+	margin-top: 12px;
+}
+
+#mitmachen-admin h3 {
+	margin-top: 28px;
+}
+
+#mitmachen-admin .mitmachen-fehler {
+	color: var(--color-error-text, var(--color-error));
+}
+
+#mitmachen-allgemein .mitmachen-form {
+	display: grid;
+	gap: 6px;
+	max-width: 520px;
+}
+
+#mitmachen-allgemein input[type="text"] {
+	width: 100%;
+	margin: 0;
+}
+
+#mitmachen-allgemein .settings-hint {
+	margin: 0 0 8px;
+}
+
+#mitmachen-allgemein button {
+	justify-self: start;
+	margin-top: 6px;
+}
+
+#mitmachen-dienstplan fieldset {
+	display: grid;
+	gap: 4px;
+	margin: 0 0 10px;
+}
+
+#mitmachen-dienstplan legend {
+	font-weight: bold;
+	margin-bottom: 4px;
+}
+
+#mitmachen-dienstplan .mitmachen-wahl {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+/* Einzahl und Mehrzahl nebeneinander, auf schmalen Bildschirmen untereinander */
+#mitmachen-dienstplan .mitmachen-begriffe {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 8px 12px;
+}
+
+#mitmachen-dienstplan .mitmachen-begriffe label {
+	display: block;
+}
+
+#mitmachen-dienstplan .mitmachen-begriffe input {
+	width: 100%;
+	margin: 0;
+}
+
+#mitmachen-dienstplan .settings-hint {
+	margin: 2px 0;
+}
+
+#mitmachen-einlesen form {
+	margin-bottom: 24px;
+}
+
+#mitmachen-einlesen h3 {
+	margin: 12px 0 0;
+}
+
+#mitmachen-einlesen input[type="number"],
+#mitmachen-einlesen select {
+	width: 100%;
+	max-width: 520px;
+	margin: 0;
+}
+
+#mitmachen-einlesen .mitmachen-wahl {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-top: 6px;
+}
+
+#mitmachen-einlesen .mitmachen-knoepfe {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-top: 6px;
+}
+
+#mitmachen-einlesen .mitmachen-form {
+	display: grid;
+	gap: 6px;
+	max-width: 520px;
+}
+
+.mitmachen-bericht-seite {
+	padding: 20px 30px;
+	overflow-y: auto;
+}
+
+#mitmachen-bericht {
+	max-width: 900px;
+}
+
+.mitmachen-bericht-stand {
+	font-weight: bold;
+	padding: 10px 14px;
+	border-radius: var(--border-radius-large, 10px);
+	margin: 12px 0;
+}
+
+.mitmachen-bericht-ok {
+	background: var(--color-success-hover, #e6f3ec);
+}
+
+.mitmachen-bericht-fehler {
+	background: var(--color-error-hover, #f8e8e9);
+}
+
+ul.mitmachen-bericht {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+ul.mitmachen-bericht li {
+	padding: 6px 0;
+	border-bottom: 1px solid var(--color-border, #ddd);
+	overflow-wrap: anywhere;
+}
+
+.mitmachen-zeile-fehler {
+	color: var(--color-error-text, var(--color-error));
+	font-weight: bold;
+}
+
+.mitmachen-zeile-hinweis {
+	color: var(--color-warning-text, var(--color-warning));
+}
+
+.mitmachen-weiter {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	margin-top: 20px;
+}

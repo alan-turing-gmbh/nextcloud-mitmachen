@@ -1,0 +1,46 @@
+/* Druckseiten des Team-Bereichs: Aushang und Liste zum Abhaken. Ohne externe Schriften. */
+* { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", "Liberation Sans", Arial, sans-serif; font-size: 18px; line-height: 1.45; color: #1a1a1a; background: #fff; }
+body { margin: 0 auto; padding: 1rem; max-width: 50rem; }
+a { color: #3b2462; }
+.leise { color: #555; font-size: 0.9rem; }
+.leiste { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid #ccc; }
+.leiste button { font: inherit; font-weight: 700; min-height: 3rem; padding: 0.5rem 1.5rem; color: #fff; background: #3b2462; border: 2px solid #3b2462; border-radius: 0.4rem; cursor: pointer; }
+.leiste button:focus-visible, a:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+
+.aushang { text-align: center; }
+.aushang h1 { font-size: 2.6rem; line-height: 1.15; margin: 0.6rem 0; }
+.aushang h2 { font-size: 1.5rem; margin: 1.4rem 0 0.4rem; }
+.aushang .gross { font-size: 1.35rem; margin: 0.5rem 0; }
+.aushang ul { display: inline-block; text-align: left; font-size: 1.35rem; margin: 0 0 1rem; padding-left: 1.4rem; }
+.aushang .qr { width: 15rem; margin: 0.5rem auto; }
+.aushang .qr svg { display: block; width: 100%; height: auto; }
+.aushang .adresse { font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; margin: 0.25rem 0 1rem; }
+
+.liste h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 0.4rem; }
+.liste h2 { font-size: 1.2rem; margin: 1.6rem 0 0.2rem; }
+.liste h2 small { font-weight: 400; font-size: 0.85rem; }
+.liste p { margin: 0.2rem 0 0.5rem; }
+.liste section { break-inside: avoid; }
+table.abhaken { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.abhaken th, table.abhaken td { border: 1px solid #555; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+table.abhaken thead th { background: #eee; }
+table.abhaken .haken { width: 2.4rem; text-align: center; font-size: 1.2rem; }
+table.abhaken .leerzeile td { height: 2.2rem; }
+table.abhaken tfoot td, table.abhaken tfoot th { border: 0; }
+
+@media (max-width: 40rem) {
+	html { font-size: 16px; }
+	.aushang h1 { font-size: 2rem; }
+	.liste { overflow-x: auto; }
+}
+@media print {
+	@page { size: A4; margin: 14mm; }
+	html { font-size: 12pt; }
+	body { padding: 0; max-width: none; }
+	.nicht-drucken { display: none !important; }
+	.aushang h1 { font-size: 34pt; }
+	.aushang .gross, .aushang ul { font-size: 17pt; }
+	.aushang .qr { width: 62mm; }
+	table.abhaken { font-size: 10pt; }
+}

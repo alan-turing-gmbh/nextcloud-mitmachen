@@ -1,0 +1,326 @@
+/* Team-Bereich der Mitmach-App. Ergänzt dienstplan.css. */
+
+.mm-va-liste,
+.mm-zusagen {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mm-va-monat h3 {
+	margin: 24px 0 6px;
+}
+
+.mm-va {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 16px;
+	align-items: baseline;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.mm-va-link {
+	display: flex;
+	gap: 12px;
+	min-width: min(100%, 22em);
+	flex: 1 1 22em;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.mm-va-link:hover .mm-va-titel,
+.mm-va-link:focus-visible .mm-va-titel {
+	text-decoration: underline;
+}
+
+.mm-va-wann {
+	flex: 0 0 5.5em;
+	color: var(--color-text-maxcontrast);
+	font-weight: 400;
+}
+
+.mm-va-stand {
+	flex: 1 1 18em;
+	white-space: normal;
+}
+
+.mm-va-fehlt {
+	color: var(--color-warning-text, #8a4600);
+}
+
+.mm-va-kopf {
+	margin-bottom: 16px;
+}
+
+.mm-va-kopf h2 {
+	margin-bottom: 4px;
+}
+
+.mm-angaben {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mm-angaben li {
+	margin: 2px 0;
+	overflow-wrap: anywhere;
+}
+
+.mm-kasten {
+	margin: 24px 0;
+	padding: 4px 16px 16px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large);
+	background: var(--color-background-hover);
+}
+
+.mm-kopiertext {
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 8px;
+	font-family: inherit;
+	white-space: pre-wrap;
+}
+
+.mm-posten {
+	margin: 20px 0;
+	padding: 4px 16px 12px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large);
+}
+
+.mm-posten h3 {
+	margin: 2px 0 4px;
+}
+
+.mm-art {
+	margin: 10px 0 0;
+	color: var(--color-text-maxcontrast);
+	font-size: .9em;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+
+.mm-stand {
+	margin: 0 0 8px;
+}
+
+.mm-zusagen li {
+	padding: 8px 0;
+	border-top: 1px solid var(--color-border);
+}
+
+.mm-marke {
+	margin-inline-start: 8px;
+	padding: 1px 8px;
+	border-radius: var(--border-radius-pill, 100px);
+	background: var(--color-primary-element-light);
+	font-size: .85em;
+}
+
+.mm-nachricht {
+	color: var(--color-text-maxcontrast);
+	font-style: italic;
+}
+
+/* Anfragen an bestimmte Personen: Abschnitt im Team-Bereich und die Seite „Anfragen an mich“ */
+
+.mm-anfragen {
+	margin: 24px 0;
+	padding: 4px 16px 16px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large);
+}
+
+.mm-anfragen h3 {
+	margin: 12px 0 4px;
+}
+
+.mm-seite h4 {
+	margin: 20px 0 4px;
+	font-size: 1.05em;
+	font-weight: 700;
+}
+
+.mm-anfragen .mm-stand {
+	margin: 10px 0 0;
+}
+
+.mm-anfrage {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.mm-anfrage > div {
+	flex: 1 1 18em;
+	overflow-wrap: anywhere;
+}
+
+.mm-anfrage form {
+	margin: 0;
+}
+
+.mm-va-anfragen {
+	white-space: nowrap;
+}
+
+.mm-rueckmeldung h3 {
+	margin-top: 0;
+}
+
+.mm-rueckmeldung .mm-formular {
+	max-width: none;
+}
+
+.mm-rueckmeldung input[type="text"] {
+	max-width: none;
+}
+
+.mm-beschreibung {
+	margin: 10px 0 6px;
+	max-width: 68ch;
+	white-space: pre-line;
+}
+
+.mm-posten h4 {
+	margin: 2px 0 4px;
+	font-size: 1.1em;
+}
+
+.mm-posten-meins {
+	border: 2px solid var(--color-primary-element);
+}
+
+.mm-posten-zeile {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin: 8px 0 0;
+}
+
+.mm-posten-zeile form {
+	margin: 0;
+}
+
+.mm-posten-zeile label {
+	font-weight: 600;
+}
+
+.mm-posten-zeile input[type="text"] {
+	flex: 1 1 12em;
+	min-width: 8em;
+	margin: 0;
+}
+
+.mm-seite input.mm-anzahl {
+	width: 5.5em;
+	margin: 0;
+}
+
+.mm-kreis li {
+	overflow-wrap: anywhere;
+}
+
+.mm-art .mm-marke {
+	color: var(--color-main-text);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Team-Bereich: Veranstaltungen und Posten pflegen */
+.mm-titelzeile {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.mm-titelzeile h2 {
+	margin: 0;
+}
+
+.mm-aktionen {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 20px;
+}
+
+.mm-seite a.button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 34px;
+	text-decoration: none;
+}
+
+.mm-formular input[type="datetime-local"],
+.mm-formular input[type="tel"],
+.mm-formular input[type="url"],
+.mm-formular textarea {
+	width: 100%;
+	margin: 0;
+}
+
+.mm-formular textarea {
+	min-height: 6em;
+	resize: vertical;
+}
+
+.mm-formular .mm-wahl {
+	align-items: flex-start;
+	padding: 4px 0;
+}
+
+.mm-formular .mm-wahl input {
+	margin-top: 4px;
+}
+
+.mm-feldfehler {
+	margin: 0;
+	color: var(--color-error-text, var(--color-error, #c62828));
+	font-weight: 600;
+}
+
+.mm-formular [aria-invalid="true"] {
+	border-color: var(--color-error, #c62828);
+}
+
+.mm-posten-fuss {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 24px;
+	align-items: baseline;
+	justify-content: space-between;
+	margin-top: 6px;
+}
+
+.mm-posten-fuss .mm-eintragen {
+	flex: 1 1 20em;
+}
+
+.mm-zuruecknehmen form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	padding: 4px 0 8px;
+}
+
+.mm-zuruecknehmen summary {
+	padding: 2px 0;
+	font-size: 0.92em;
+}
+
+@media (max-width: 560px) {
+	.mm-aktionen a.button {
+		flex: 1 1 100%;
+		justify-content: center;
+	}
+}

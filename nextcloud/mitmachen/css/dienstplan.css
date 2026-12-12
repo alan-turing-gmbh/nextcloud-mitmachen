@@ -1,0 +1,816 @@
+/* Dienstplan der Termine. Farben und Abstände kommen aus dem Nextcloud-Thema,
+   damit die Seiten auch im dunklen Modus und mit den eigenen Farben passen. */
+
+.mm-seite {
+	--mm-offen: var(--color-warning-text, #8a4600);
+	--mm-offen-flaeche: rgba(var(--color-warning-rgb, 214, 137, 16), .12);
+	--mm-ich-flaeche: var(--color-primary-element-light);
+	width: 100%;
+}
+
+.mm-inhalt {
+	box-sizing: border-box;
+	max-width: 1600px;
+	margin: 0 auto;
+	padding: 12px 20px 96px;
+}
+
+.mm-inhalt.mm-schmal {
+	max-width: 760px;
+}
+
+.mm-seite h2 {
+	margin: 0 0 4px;
+	font-size: 1.6em;
+	line-height: 1.25;
+}
+
+.mm-seite h3 {
+	margin: 28px 0 10px;
+	font-size: 1.15em;
+	font-weight: 700;
+}
+
+.mm-leise,
+.mm-hilfe {
+	color: var(--color-text-maxcontrast);
+}
+
+.mm-hilfe {
+	margin: 0;
+	font-size: .92em;
+}
+
+.mm-einleitung {
+	margin: 0 0 20px;
+	max-width: 68ch;
+	color: var(--color-text-maxcontrast);
+}
+
+.mm-leer {
+	margin: 24px 0;
+	padding: 24px;
+	border: 1px dashed var(--color-border-dark, var(--color-border));
+	border-radius: var(--border-radius-large);
+	color: var(--color-text-maxcontrast);
+	text-align: center;
+}
+
+/* Unterseiten */
+.mm-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0 0 20px;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.mm-nav a {
+	padding: 10px 12px;
+	border-bottom: 3px solid transparent;
+	color: var(--color-text-maxcontrast);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.mm-nav a:hover,
+.mm-nav a:focus-visible {
+	color: var(--color-main-text);
+	background: var(--color-background-hover);
+}
+
+.mm-nav a.mm-aktiv {
+	border-bottom-color: var(--color-primary-element);
+	color: var(--color-main-text);
+}
+
+.mm-nav .mm-nav-extern {
+	margin-inline-start: auto;
+	font-weight: 400;
+}
+
+/* Meldung nach einem Formular */
+.mm-meldung {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 0 0 20px;
+	padding: 10px 16px;
+	border-radius: var(--border-radius-large);
+	border: 1px solid var(--color-border-success, var(--color-success));
+	background: rgba(var(--color-success-rgb, 45, 123, 65), .1);
+}
+
+.mm-meldung-fehler {
+	border-color: var(--color-border-error, var(--color-error));
+	background: rgba(var(--color-error-rgb, 219, 6, 6), .08);
+}
+
+.mm-meldung span {
+	flex: 1 1 240px;
+}
+
+.mm-meldung form,
+.mm-zelle form,
+.mm-dienst-wer form,
+.mm-eingetragen form {
+	margin: 0;
+}
+
+/* Kopf über dem Plan */
+.mm-titel {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 20px;
+	margin-bottom: 12px;
+}
+
+.mm-zahlen {
+	margin: 0;
+	color: var(--color-text-maxcontrast);
+}
+
+.mm-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.mm-chip {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--default-clickable-area, 34px);
+	padding: 0 14px;
+	border: 1px solid var(--color-border-maxcontrast, var(--color-border-dark));
+	border-radius: var(--border-radius-pill, 100px);
+	color: var(--color-main-text);
+	text-decoration: none;
+}
+
+.mm-chip:hover,
+.mm-chip:focus-visible {
+	background: var(--color-background-hover);
+}
+
+.mm-chip.mm-aktiv {
+	border-color: var(--color-primary-element);
+	background: var(--color-primary-element);
+	color: var(--color-primary-element-text);
+	font-weight: 600;
+}
+
+.mm-chip-rechts {
+	margin-inline-start: auto;
+	border-color: transparent;
+	color: var(--color-text-maxcontrast);
+}
+
+/* Der Plan als Tabelle */
+.mm-plan {
+	width: 100%;
+	border-collapse: collapse;
+	/* Die Nextcloud schaltet in Tabellen den Zeilenumbruch ab. Hier sollen lange
+	   Überschriften und Namen umbrechen, damit alle Dienste nebeneinander passen. */
+	white-space: normal;
+}
+
+.mm-plan thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	padding: 10px 6px;
+	border-bottom: 1px solid var(--color-border-dark, var(--color-border));
+	background: var(--color-main-background);
+	color: var(--color-text-maxcontrast);
+	font-weight: 600;
+	text-align: start;
+	white-space: nowrap;
+}
+
+.mm-monat th {
+	padding: 26px 6px 8px;
+	font-size: 1.15em;
+	font-weight: 700;
+	text-align: start;
+}
+
+.mm-zeile {
+	scroll-margin-top: 56px;
+}
+
+.mm-zeile > * {
+	padding: 8px 6px;
+	border-top: 1px solid var(--color-border);
+	vertical-align: middle;
+	text-align: start;
+}
+
+/* Die Nextcloud färbt jede Tabellenzeile unter dem Mauszeiger grau. Hier gilt das
+   nur dezent für Termine, nicht für die Monatszeile und nicht für Karten. */
+.mm-plan tbody tr.mm-monat:hover,
+.mm-plan tbody tr.mm-monat:focus,
+.mm-plan tbody tr.mm-monat:active {
+	background: none;
+}
+
+.mm-plan tbody tr.mm-zeile:hover,
+.mm-plan tbody tr.mm-zeile:focus,
+.mm-plan tbody tr.mm-zeile:active {
+	background: var(--color-background-hover);
+}
+
+.mm-plan tbody tr.mm-zeile:target {
+	background: var(--color-primary-element-light);
+}
+
+.mm-vorbei {
+	color: var(--color-text-maxcontrast);
+}
+
+.mm-datum {
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.mm-datum a,
+.mm-anlass a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.mm-datum a:hover,
+.mm-anlass a:hover,
+.mm-datum a:focus-visible,
+.mm-anlass a:focus-visible {
+	text-decoration: underline;
+}
+
+.mm-tag {
+	font-weight: 600;
+}
+
+.mm-zeit {
+	display: block;
+	color: var(--color-text-maxcontrast);
+	font-variant-numeric: tabular-nums;
+}
+
+.mm-anlass {
+	min-width: 190px;
+}
+
+.mm-anlass a {
+	font-weight: 600;
+}
+
+.mm-besonderheit {
+	display: block;
+	color: var(--color-text-maxcontrast);
+	font-size: .92em;
+}
+
+/* Farbmarkierung als Punkt */
+.mm-farbe {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-inline-end: 8px;
+	border: 1px solid var(--color-border-maxcontrast, #888);
+	border-radius: 50%;
+	vertical-align: baseline;
+}
+
+.mm-farbe-keine { border-color: transparent; }
+.mm-farbe-gruen { background: #2e8540; }
+.mm-farbe-weiss { background: #fff; }
+.mm-farbe-lila { background: #6b3fa0; }
+.mm-farbe-rot { background: #c62828; }
+.mm-farbe-schwarz { background: #1a1a1a; }
+.mm-farbe-rosa { background: #e78fb3; }
+
+/* Zellen */
+.mm-zelle {
+	min-width: 88px;
+}
+
+.mm-zelle.mm-offen {
+	background: var(--mm-offen-flaeche);
+}
+
+.mm-vorbei .mm-zelle.mm-offen {
+	background: none;
+}
+
+.mm-wer {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	overflow-wrap: anywhere;
+}
+
+.mm-name small {
+	color: var(--color-text-maxcontrast);
+}
+
+.mm-ich {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: var(--border-radius-pill, 100px);
+	background: var(--mm-ich-flaeche);
+	color: var(--color-primary-element-light-text);
+	font-weight: 600;
+}
+
+.mm-offen-text {
+	color: var(--mm-offen);
+	font-weight: 600;
+}
+
+.mm-strich {
+	color: var(--color-text-maxcontrast);
+}
+
+.mm-seite button,
+.mm-seite .button {
+	margin: 0;
+}
+
+.mm-nehmen,
+.mm-abgeben {
+	white-space: nowrap;
+}
+
+.mm-seite .mm-plan button.mm-nehmen {
+	min-height: 32px;
+	padding: 2px 8px;
+	border: 1px solid var(--color-primary-element);
+	background: var(--color-main-background);
+	color: var(--color-primary-element);
+	font-weight: 600;
+}
+
+.mm-seite .mm-plan button.mm-nehmen:hover,
+.mm-seite .mm-plan button.mm-nehmen:focus-visible {
+	background: var(--color-primary-element);
+	color: var(--color-primary-element-text);
+}
+
+.mm-seite button.mm-abgeben {
+	min-height: 28px;
+	margin-top: 4px;
+	padding: 2px 10px;
+	border: 1px solid var(--color-border-maxcontrast, var(--color-border-dark));
+	background: transparent;
+	color: var(--color-main-text);
+	font-weight: 400;
+}
+
+/* Schmale Bildschirme: jede Zeile eine Karte */
+@media (max-width: 1260px) {
+	.mm-inhalt {
+		padding-inline: 12px;
+	}
+
+	.mm-plan thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.mm-plan,
+	.mm-plan tbody,
+	.mm-plan tr,
+	.mm-plan th,
+	.mm-plan td {
+		display: block;
+	}
+
+	/* Auf mittleren Bildschirmen stehen mehrere Karten nebeneinander. */
+	.mm-plan tbody {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		gap: 12px;
+		align-items: start;
+	}
+
+	.mm-plan .mm-monat {
+		grid-column: 1 / -1;
+	}
+
+	.mm-monat th {
+		padding-inline: 0;
+	}
+
+	.mm-zeit {
+		display: inline;
+		margin-inline-start: 6px;
+	}
+
+	.mm-zeile {
+		padding: 12px 14px 6px;
+		border: 1px solid var(--color-border-dark, var(--color-border));
+		border-radius: var(--border-radius-large);
+	}
+
+	.mm-plan tbody tr.mm-zeile:hover,
+	.mm-plan tbody tr.mm-zeile:focus,
+	.mm-plan tbody tr.mm-zeile:active {
+		background: none;
+	}
+
+	.mm-zeile > * {
+		padding: 0;
+		border: 0;
+	}
+
+	.mm-datum {
+		font-size: 1.05em;
+	}
+
+	.mm-anlass {
+		padding-bottom: 8px;
+	}
+
+	.mm-farbe-keine {
+		display: none;
+	}
+
+	.mm-plan .mm-zelle,
+	.mm-plan .mm-zelle.mm-offen {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 44px;
+		padding: 4px 0;
+		border-top: 1px solid var(--color-border);
+		background: none;
+	}
+
+	.mm-zelle::before {
+		content: attr(data-label);
+		flex: 0 0 auto;
+		color: var(--color-text-maxcontrast);
+	}
+
+	.mm-wer {
+		align-items: flex-end;
+		margin-inline-start: auto;
+		text-align: end;
+	}
+
+	.mm-plan .mm-zelle.mm-besetzt {
+		justify-content: flex-start;
+	}
+
+	.mm-seite button.mm-abgeben,
+	.mm-seite .mm-plan button.mm-nehmen {
+		min-height: 36px;
+		margin-top: 0;
+	}
+
+	.mm-seite .mm-plan button.mm-nehmen {
+		padding-inline: 16px;
+	}
+}
+
+/* Ein Termin */
+.mm-zurueck {
+	margin: 0 0 12px;
+}
+
+.mm-termin-kopf {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.mm-termin-wann {
+	margin: 0;
+	font-size: 1.1em;
+}
+
+.mm-termin-besonderheit {
+	margin: 4px 0 0;
+	color: var(--color-text-maxcontrast);
+}
+
+.mm-dienste,
+.mm-personen,
+.mm-karten,
+.mm-eingetragen {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mm-dienst {
+	display: grid;
+	grid-template-columns: minmax(140px, 200px) 1fr;
+	gap: 6px 16px;
+	align-items: center;
+	padding: 12px 14px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large);
+	scroll-margin-top: 16px;
+}
+
+.mm-dienst + .mm-dienst {
+	margin-top: 8px;
+}
+
+.mm-dienst.mm-offen {
+	border-color: var(--mm-offen);
+	background: var(--mm-offen-flaeche);
+}
+
+.mm-dienst:target {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+
+.mm-dienst-name small {
+	display: block;
+	color: var(--color-text-maxcontrast);
+}
+
+.mm-dienst-wer,
+.mm-eingetragen li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+}
+
+.mm-eingetragen {
+	display: grid;
+	gap: 6px;
+	width: 100%;
+}
+
+.mm-eingetragen form {
+	margin-inline-start: auto;
+}
+
+.mm-dienst-wer > form {
+	margin-inline-start: auto;
+}
+
+.mm-eintragen,
+.mm-gefahr,
+.mm-person details {
+	grid-column: 1 / -1;
+}
+
+.mm-seite summary {
+	padding: 6px 0;
+	color: var(--color-text-maxcontrast);
+	cursor: pointer;
+}
+
+.mm-seite summary:hover,
+.mm-seite summary:focus-visible {
+	color: var(--color-main-text);
+}
+
+@media (max-width: 560px) {
+	.mm-dienst {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Formulare */
+.mm-formular {
+	display: grid;
+	gap: 6px;
+	max-width: 480px;
+	padding: 8px 0 4px;
+}
+
+.mm-formular-gross {
+	max-width: 560px;
+}
+
+.mm-formular label,
+.mm-formular legend {
+	margin-top: 6px;
+	font-weight: 600;
+}
+
+.mm-formular input[type="text"],
+.mm-formular input[type="date"],
+.mm-formular input[type="time"],
+.mm-formular input[type="number"],
+.mm-formular select {
+	width: 100%;
+	margin: 0;
+}
+
+.mm-formular fieldset {
+	display: grid;
+	gap: 4px;
+	margin: 6px 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.mm-formular button {
+	justify-self: start;
+	margin-top: 10px;
+}
+
+.mm-formular .mm-haken {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+	margin: 0;
+	font-weight: 400;
+}
+
+.mm-paar {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.mm-paar > div,
+.mm-dienst-formular > div {
+	display: grid;
+	gap: 6px;
+}
+
+.mm-knoepfe {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.mm-knoepfe button {
+	margin-top: 0;
+}
+
+.mm-nebenformular {
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid var(--color-border);
+}
+
+.mm-kasten {
+	max-width: none;
+	margin: 0 0 20px;
+	padding: 14px 16px 16px;
+	border-radius: var(--border-radius-large);
+	background: var(--color-background-dark);
+}
+
+.mm-kasten input[type="text"],
+.mm-kasten select {
+	max-width: 480px;
+}
+
+.mm-gefahr {
+	margin-top: 28px;
+}
+
+.mm-seite button.mm-loeschen {
+	border: 1px solid var(--color-error, #c62828);
+	background: transparent;
+	color: var(--color-error-text, var(--color-error, #c62828));
+}
+
+.mm-seite button.mm-loeschen:hover,
+.mm-seite button.mm-loeschen:focus-visible {
+	background: var(--color-error, #c62828);
+	color: #fff;
+}
+
+/* Personen ohne Konto, Dienste */
+.mm-person {
+	display: grid;
+	gap: 4px;
+	padding: 12px 14px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large);
+	scroll-margin-top: 16px;
+}
+
+.mm-person + .mm-person {
+	margin-top: 8px;
+}
+
+.mm-person:target {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+
+.mm-person-kopf {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+}
+
+.mm-link-feld {
+	width: 100%;
+	margin: 0;
+	font-family: var(--font-face-monospace, monospace);
+	font-size: .9em;
+}
+
+.mm-dienst-formular {
+	grid-template-columns: 1fr 1fr 96px auto;
+	align-items: end;
+	gap: 12px;
+	max-width: none;
+}
+
+.mm-dienst-formular button {
+	margin-top: 0;
+}
+
+@media (max-width: 700px) {
+	.mm-dienst-formular,
+	.mm-paar {
+		grid-template-columns: 1fr;
+	}
+}
+
+.mm-personen + .mm-kasten {
+	margin-top: 20px;
+}
+
+/* Seite hinter dem persönlichen Link */
+.mm-oeffentlich .mm-inhalt {
+	padding-top: 28px;
+}
+
+/* Die Nextcloud hält auf öffentlichen Seiten unten Platz für eine Fußzeile frei. Diese Seite hat keine. */
+#body-public #content.app-mitmachen {
+	padding-block-end: 0;
+}
+
+.mm-karte {
+	padding: 12px 14px;
+	border: 1px solid var(--color-border-dark, var(--color-border));
+	border-radius: var(--border-radius-large);
+}
+
+.mm-karte + .mm-karte {
+	margin-top: 10px;
+}
+
+.mm-karte-kopf {
+	display: grid;
+	gap: 2px;
+	margin-bottom: 8px;
+}
+
+.mm-karte-kopf strong {
+	font-size: 1.05em;
+}
+
+.mm-karte-dienst {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding-top: 6px;
+}
+
+.mm-karte-knoepfe {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mm-karte-knoepfe form {
+	margin: 0;
+}
+
+.mm-fuss {
+	margin-top: 32px;
+}
+
+@media print {
+	.mm-nav,
+	.mm-filter,
+	.mm-meldung,
+	.mm-seite form,
+	.mm-seite details {
+		display: none !important;
+	}
+
+	.mm-plan thead th {
+		position: static;
+	}
+}

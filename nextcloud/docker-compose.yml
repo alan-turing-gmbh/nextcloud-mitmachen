@@ -1,0 +1,77 @@
+# Lokale Nextcloud, nur zum Entwickeln und Testen der Nextcloud-App „Mitmachen“.
+# Mit MariaDB 11.8, wie bei vielen Hostern von Nextcloud.
+# Einrichten und starten: ./einrichten.sh   Stoppen: docker compose down (die Daten bleiben)
+# Die Passwörter stehen in .env (wird von einrichten.sh erzeugt, nicht im Repository).
+name: gemeinde-nextcloud
+
+x-nextcloud: &nextcloud
+  image: nextcloud:35.0.3-apache
+  environment:
+    MYSQL_HOST: db
+    MYSQL_DATABASE: nextcloud
+    MYSQL_USER: nextcloud
+    MYSQL_PASSWORD: ${NC_DB_PASSWORD:?.env fehlt, bitte ./einrichten.sh starten}
+    NEXTCLOUD_ADMIN_USER: admin
+    NEXTCLOUD_ADMIN_PASSWORD: ${NC_ADMIN_PASSWORD:?}
+    NEXTCLOUD_TRUSTED_DOMAINS: "${NC_HOST} localhost 127.0.0.1"
+    OVERWRITECLIURL: "http://${NC_HOST}:4480"
+    REDIS_HOST: redis
+    PHP_MEMORY_LIMIT: 512M
+  volumes:
+    - dateien:/var/www/html
+    - ./mitmachen:/var/www/html/custom_apps/mitmachen:ro
+    - ./entwicklung.ini:/usr/local/etc/php/conf.d/zz-entwicklung.ini:ro
+
+services:
+  db:
+    image: mariadb:11.8.6
+    # Einstellungen, wie sie die Datenbankprüfung der Nextcloud erwartet
+    command: --transaction-isolation=READ-COMMITTED --tmp-table-size=64M --max-heap-table-size=16M
+    environment:
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: ${NC_DB_PASSWORD:?}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+
+  app:
+    <<: *nextcloud
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${NC_BIND:-0.0.0.0}:4480:80"
+
+  # Fängt alle E-Mails der Entwicklungs-Nextcloud ab: http://<NC_HOST>:4425
+  mail:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "${NC_BIND:-0.0.0.0}:4425:8025"
+
+  # Hintergrundaufgaben (darunter erneute Versuche für E-Mails) alle 5 Minuten
+  cron:
+    <<: *nextcloud
+    entrypoint: /cron.sh
+    depends_on:
+      - app
+
+volumes:
+  mariadb:
+  dateien:
+
+# Eigenes kleines Netz, falls die vorgegebenen Adressbereiche von Docker belegt sind
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.249.90.0/24
