@@ -6,6 +6,8 @@ other groups. The user interface is in German.*
 „Mitmachen“ ist eine App für Nextcloud 35. Sie hilft Gemeinden, Vereinen und anderen
 Gruppen, Ehrenamtliche zu finden und Dienste zu verteilen.
 
+Webseite mit Bildern: <https://alan-turing-gmbh.github.io/nextcloud-mitmachen/>
+
 - **Mitmach-Seiten:** Jeder Aufruf bekommt eine öffentliche Seite. Dort sagt man ohne Konto
   mit einem Tipp zu und sieht, was noch fehlt. Ein Kalender zeigt alle Termine. Das Team
   legt Veranstaltungen in der Nextcloud an, sieht die Zusagen, trägt für andere ein und
