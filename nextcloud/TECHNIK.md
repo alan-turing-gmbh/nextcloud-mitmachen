@@ -1,6 +1,6 @@
 # Technik der Nextcloud-App „Mitmachen“
 
-Stand: Version 0.5.0, Nextcloud 35. Dieses Dokument beschreibt, woraus die App besteht,
+Stand: Version 0.6.0, Nextcloud 35. Dieses Dokument beschreibt, woraus die App besteht,
 wie die Teile miteinander sprechen und wo sie in die Nextcloud eingehängt ist.
 Bedienung und Einrichtung stehen in [README.md](README.md). Die ausführliche
 Fassung mit Diagrammen, nach arc42 gegliedert, ist `docs/Technische-Architektur-Mitmachen.html`

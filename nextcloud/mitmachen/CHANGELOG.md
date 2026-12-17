@@ -6,6 +6,8 @@ Alle nennenswerten Änderungen an der App „Mitmachen“. Aufbau nach
 
 ## [Unreleased]
 
+## 0.6.0 – 2026-12-17
+
 ### Hinzugefügt
 - Name der Organisation und Gruß unter den E-Mails als Einstellung unter Verwaltung → Mitmachen.
   Ohne Eintrag gilt der Name aus Verwaltung → Design. Der Name steht im Kopf und Titel der

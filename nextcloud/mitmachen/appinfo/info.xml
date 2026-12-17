@@ -19,7 +19,7 @@ Everything is set up under Administration → Mitmachen: the name of your organi
 **Dienstplan:** Wer macht die Technik, wer steht an der Kasse, wer liest? Offene Dienste übernimmt man mit einem Klick. Wer kein Konto hat, bekommt einen persönlichen Link. Zwei Widgets zeigen **Offene Dienste** und **Meine Dienste**. Wie die Termine heißen, legt jede Organisation selbst fest, etwa Gottesdienste, Proben oder Schichten, auf Wunsch mit einer Farbmarkierung wie der liturgischen Farbe.
 
 Eingerichtet wird alles unter Verwaltung → Mitmachen: Name der Organisation, Gruß unter den E-Mails, die Wörter des Dienstplans, die Gruppen für das Team und für die Verwaltung des Dienstplans.]]></description>
-	<version>0.5.0</version>
+	<version>0.6.0</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author homepage="https://github.com/alan-turing-gmbh">Alan Turing GmbH</author>
 	<namespace>Mitmachen</namespace>
